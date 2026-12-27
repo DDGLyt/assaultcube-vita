@@ -1,0 +1,24 @@
+PS VITA AND BROWSER PORT
+========================
+The files listed here are NOT the original AssaultCube files. They were made
+from scratch by the program source/vita/texturas.py for the PS Vita and browser
+ports and contain no third party material. They are free to use, change and
+redistribute for any purpose.
+
+ * brick051.jpg
+ * brick065.jpg
+ * metal026.jpg
+ * wood060.jpg
+
+The text below applies only to the other files of this folder, which are
+not part of the PS Vita and browser packages.
+------------------------------------------------------------------------
+
+The following files are originally obtained from grsites.com
+
+Terms of use:
+
+The background textures, fonts and sound effects found on this site were
+not created by the webmaster, but were obtained from various sources on
+the internet that described these graphics as freeware. They are free to
+use for personal and commercial use.

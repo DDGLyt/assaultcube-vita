@@ -1,0 +1,51 @@
+PS VITA AND BROWSER PORT
+========================
+The files listed here are NOT the original AssaultCube files. They were made
+from scratch by the program source/vita/texturas.py for the PS Vita and browser
+ports and contain no third party material. They are free to use, change and
+redistribute for any purpose.
+
+ * 2wood_crate_02.jpg
+ * 2wood_crate_03.jpg
+ * 2wood_crate_10.jpg
+ * 2wood_crate_12.jpg
+ * 3wood_crate_03.jpg
+ * 3wood_crate_10.jpg
+ * 3wood_crate_12.jpg
+ * brick_wall_08.jpg
+ * metal_overlaps.jpg
+ * metal_plate_fill.jpg
+ * rb_box_07.jpg
+ * sub_doors256nf_01.jpg
+ * sub_doors512A16.jpg
+ * sub_doors512B05.jpg
+ * sub_sand.jpg
+ * sub_window23.jpg
+ * sub_window31.jpg
+ * sub_window33.jpg
+ * sub_window38.jpg
+ * vent_cap.jpg
+ * wood_crate_02.jpg
+ * wood_crate_03.jpg
+ * wood_crate_10.jpg
+
+The text below applies only to the other files of this folder, which are
+not part of the PS Vita and browser packages.
+------------------------------------------------------------------------
+
+Images within this folder are copyright (all rights reserved) by:
+	 Chris "subverse" Zastrow (http://www.quakewiki.net/archives/subverse/)
+
+These files are no longer available from this website. When these files were 
+originally obtained, they allowed redistribution with the following license:
+
+	Greetings from the dark underworld of texture art. Thank you for giving
+	my textures a try.  If you'd like to use these textures commercially,
+	please contact me via email.  Please do not alter these images, or 
+	distribute them without this "info.txt" file. Thanks if you link to my
+	main page, but please don't link to the files directly. Thanks, have fun!
+
+These files were modified to fit AssaultCube by either:
+	* Markus "makkE" Bekel
+	or:
+	* Mike "MitaMAN" Poeschl (mitaman1@optonline.net)

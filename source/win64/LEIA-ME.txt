@@ -1,0 +1,36 @@
+AssaultCube para PC - versão VERSION (não oficial, por DDGL)
+
+COMO JOGAR
+1. Extrai o ZIP todo para uma pasta à tua escolha (botão direito > Extrair tudo).
+2. Abre AssaultCube.exe. Não é preciso instalar nada.
+3. "Play online" liga ao servidor do DDGL, onde também joga quem está na PS Vita.
+   Na primeira vez pede-te um nome.
+   "Bot practice" é para jogar sozinho contra bots, sem internet.
+
+Se o Windows mostrar "O Windows protegeu o PC", é porque o programa não tem
+assinatura digital: escolhe "Mais informações" e depois "Executar mesmo assim".
+
+TECLAS
+W A S D        andar
+Rato           apontar; botão esquerdo dispara, botão direito usa a mira
+Espaço         saltar
+Shift          baixar
+R              recarregar
+Roda / 1 a 4   trocar de arma
+Tab            pontuações
+T / Y          falar com todos / com a equipa
+F1 / F2        votar sim / não
+Esc            menu
+As teclas mudam-se em Settings > Change keys e a imagem em Settings > Video.
+
+FICHEIROS
+As definições ficam na pasta "profile", ao lado do programa. Para desinstalar,
+apaga a pasta do jogo.
+Se o jogo parar com um erro, envia ao DDGL o ficheiro profile\falha.txt.
+
+REQUISITOS
+Windows 10 ou 11 de 64 bits e uma placa gráfica com OpenGL.
+
+Esta versão não é oficial nem tem o apoio da equipa do AssaultCube. O jogo
+original está em https://assault.cubers.net/. Os créditos e as licenças estão em
+licencas.txt.

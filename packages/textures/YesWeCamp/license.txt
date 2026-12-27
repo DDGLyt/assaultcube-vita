@@ -1,0 +1,10 @@
+PS VITA AND BROWSER PORT
+========================
+The files listed here are NOT the original AssaultCube files. They were made
+from scratch by the program source/vita/texturas.py for the PS Vita and browser
+ports and contain no third party material. They are free to use, change and
+redistribute for any purpose.
+
+ * beton.jpg
+ * senoner.jpg
+ * stones.jpg

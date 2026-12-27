@@ -1,0 +1,24 @@
+[Unit]
+Description=Ponte do AssaultCube no navegador (WebSocket -> servidor)
+After=network.target acvita.service
+
+[Service]
+ExecStart=/usr/bin/node /opt/acvita/ponte/ponte.mjs --alvo 127.0.0.1:28763 --porta 3110 --origens https://ddgl.pro,https://www.ddgl.pro
+Restart=on-failure
+RestartSec=3
+DynamicUser=yes
+MemoryMax=200M
+CPUQuota=50%
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

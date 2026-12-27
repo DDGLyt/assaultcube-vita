@@ -1,0 +1,31 @@
+PS VITA PORT
+============
+The files listed here are NOT the original AssaultCube textures. They were
+made from scratch by the program source/vita/texturas.py for the PS Vita
+port and contain no third party material. They are free to use, change and
+redistribute for any purpose.
+
+ * rb_box_01.jpg
+ * rb_box_02.jpg
+ * rb_box_03.jpg
+ * rb_box_04.jpg
+ * rb_box_05.jpg
+ * rb_box_06.jpg
+ * rb_concrete.jpg
+
+The text below applies only to the other files of this folder, which are
+not part of the PS Vita package.
+
+------------------------------------------------------------------------
+
+* rb_box_01.jpg
+* rb_box_02.jpg
+* rb_box_03.jpg
+* rb_box_04.jpg
+* rb_box_05.jpg
+* rb_box_06.jpg
+* rb_concrete.jpg
+
+These are re-assembled from: packages/textures/makke
+Please adhere to the license(s) specified for the textures 
+these derive from, in that folder.

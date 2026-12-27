@@ -1,0 +1,40 @@
+ASSAULTCUBE FOR PS VITA - CREDITS AND LICENSES
+
+This is an unofficial, modified, free and non-commercial port for the PS Vita,
+made by DDGL. It is not supported by, or connected to, the AssaultCube team.
+
+AssaultCube is by Rabid Viper Productions and contributors:
+    https://assault.cubers.net/     https://github.com/assaultcube/AC
+It is based on the Cube engine by Wouter van Oortmerssen and others.
+
+Changes made for this port: PS Vita graphics, sound, network, touch and button
+code; new menus, team outline, aim assist, bot behaviour and start screen; its own
+network protocol number and server; only eight maps and five game modes are
+offered; and the files listed as "made from scratch" below replace the originals.
+
+The maps are by their authors and are used unmodified: ac_arabian by jiba;
+ac_gothic by R4zor; ac_industrial by jiba, Sanzo and Brett; ac_kazemat by
+YesWeCamp; ac_outpost by Halo, jiba, sunnyd, R4zor, Ruthless and Mr.Floppy;
+ac_rattrap by RatBoy; ac_snow by daMfr0; ac_terros by DaylixX and Sanzo.
+
+The skybox "kothic/atsea" is by Kell (monster_kell@hotmail.com).
+The optional player skins in mods/protox_hq_reskin.zip are by Protox (public domain).
+
+The program contains:
+    vitaGL and vitaShaRK, by Rinnegatamante (GNU LGPL 3 or later)
+        https://github.com/Rinnegatamante/vitaGL
+        https://github.com/Rinnegatamante/vitaShaRK
+    SceShaccCgExt, by bythos14 (GNU LGPL 2.1)
+        https://github.com/bythos14/SceShaccCgExt
+    OpenAL Soft 1.19.1, by Chris Robinson and others (GNU Library GPL 2 or later)
+        https://github.com/kcat/openal-soft
+    math-neon, by Lachlan Tychsen-Smith (MIT license)
+    SDL 2.32.8 and SDL_image 2.8.12, by Sam Lantinga (zlib license)
+    libpng, libjpeg-turbo, libwebp, zlib, libogg, libvorbis and ENet
+
+The LGPL libraries are used unmodified. The complete source code of this port and
+its build files are published with it, so that the program can be built again with
+other versions of those libraries. The text of the GNU LGPL 3 is at
+https://www.gnu.org/licenses/lgpl-3.0.txt and it adds to the GNU GPL 3 below.
+
+The license texts follow.

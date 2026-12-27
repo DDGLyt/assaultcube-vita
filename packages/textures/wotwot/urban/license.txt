@@ -1,0 +1,24 @@
+PS VITA PORT
+============
+The files listed here are NOT the original AssaultCube textures. They were
+made from scratch by the program source/vita/texturas.py for the PS Vita
+port and contain no third party material. They are free to use, change and
+redistribute for any purpose.
+
+ * metaltrim1_hor.jpg
+ * metaltrim1_ver.jpg
+ * ventilation1.jpg
+
+The text below applies only to the other files of this folder, which are
+not part of the PS Vita package.
+
+------------------------------------------------------------------------
+
+All files in this folder by 'wotwot'.
+
+Unless you can contact him as to otherwise, you MUST assume that the
+data is COPYRIGHT and you are NOT allowed to redistribute that data outside
+of an UNMODIFIED AssaultCube package(s).
+
+If wotwot used any sources for these, they would have been free-to-use in AC.
+

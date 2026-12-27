@@ -1,0 +1,6 @@
+PS VITA AND BROWSER PORT
+========================
+The files in this folder and its subfolders are NOT the original AssaultCube
+files. They were made from scratch by the program source/vita/editor.py for the
+PS Vita and browser ports and contain no third party material. They are free to
+use, change and redistribute for any purpose.

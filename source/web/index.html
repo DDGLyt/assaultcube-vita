@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icone.svg">
+<title>AssaultCube — DDGL</title>
+<meta name="description" content="AssaultCube no navegador: joga online com quem está na PS Vita ou no computador, ou sozinho contra bots.">
+<meta property="og:title" content="AssaultCube no navegador">
+<meta property="og:description" content="FPS online no navegador, contra bots ou com quem está na PS Vita. Sem instalar nada.">
+<meta name="theme-color" content="#05070c">
+<style>
+  :root { color-scheme: dark; --azul: #4d8dff; --texto: #e8ecf4; --suave: #9aa6bd; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #05070c; color: var(--texto); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+  #canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: #000; }
+  .painel { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; background: radial-gradient(ellipse at 50% 35%, #101b33 0, #05070c 70%); }
+  .painel[hidden], form[hidden], #clica[hidden] { display: none; }
+  h1 { margin: 0; font-size: clamp(30px, 6vw, 54px); letter-spacing: -.02em; line-height: 1.1; }
+  p { margin: 0; max-width: 46ch; color: var(--suave); text-wrap: balance; }
+  .barra { width: min(420px, 80vw); height: 6px; border-radius: 3px; background: #1a2338; overflow: hidden; }
+  .barra i { display: block; height: 100%; width: 0; background: var(--azul); }
+  button { font: inherit; font-weight: 600; color: #04102b; background: var(--azul); border: 0; border-radius: 8px; padding: 12px 34px; cursor: pointer; }
+  button:hover { background: #75a7ff; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  dl { display: grid; grid-template-columns: auto auto; gap: 4px 18px; margin: 0; text-align: left; color: var(--suave); font-size: 15px; }
+  dt { color: var(--texto); font-weight: 600; text-align: right; }
+  dd { margin: 0; }
+  form { display: grid; justify-items: center; gap: 16px; }
+  label { display: grid; gap: 6px; color: var(--texto); font-weight: 600; }
+  input { font: inherit; width: 260px; padding: 10px 14px; text-align: center; color: var(--texto); background: #0d1526; border: 1px solid #45557a; border-radius: 8px; }
+  input::placeholder { color: var(--suave); }
+  input:focus-visible { outline: 3px solid var(--azul); outline-offset: 1px; }
+  .aviso { color: #ffb4a8; font-size: 15px; }
+  .rodape { font-size: 14px; }
+  .rodape a { color: var(--texto); text-underline-offset: 3px; }
+  .rodape a:hover { color: #75a7ff; }
+  @media (max-height: 560px) { .painel { align-content: start; overflow: auto; } }
+  #clica { position: fixed; left: 50%; bottom: 14%; transform: translateX(-50%); pointer-events: none; padding: 10px 22px; border-radius: 8px; background: rgba(5, 7, 12, .82); }
+  #ecra { position: fixed; right: 12px; top: 12px; padding: 6px 14px; font-size: 14px; }
+  #ecra[hidden] { display: none; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="clica" hidden>Clica para jogar</div>
+<button id="ecra" hidden>Ecrã inteiro</button>
+<div class="painel" id="inicio">
+  <h1>AssaultCube</h1>
+  <p>FPS no navegador: joga online com quem está na PS Vita, ou sozinho contra bots.</p>
+  <p id="estado">A carregar o jogo…</p>
+  <div class="barra" id="barra"><i></i></div>
+  <form id="entrada">
+    <label>O teu nome no jogo<input id="nome" maxlength="15" autocomplete="nickname" autocapitalize="none" spellcheck="false" placeholder="até 15 letras" aria-describedby="aviso"></label>
+    <p class="aviso" id="aviso" role="alert" hidden>Escreve um nome para entrares no jogo.</p>
+    <button id="jogar" hidden>Jogar</button>
+  </form>
+  <dl>
+    <dt>W A S D</dt><dd>andar</dd>
+    <dt>Rato</dt><dd>mirar, disparar e zoom</dd>
+    <dt>Espaço / Shift</dt><dd>saltar / agachar</dd>
+    <dt>R / roda</dt><dd>recarregar / trocar de arma</dd>
+    <dt>Tab / Esc</dt><dd>pontuação / menu</dd>
+  </dl>
+  <p class="rodape">Versão não oficial, gratuita e sem fins comerciais.<br><a href="licencas.txt?v=@VERSAO@" target="_blank" rel="noopener">Créditos e licenças</a> · <a href="https://assault.cubers.net/" target="_blank" rel="noopener">Jogo original</a> · <a href="/" id="casa">ddgl.pro</a></p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $('canvas');
+let quer = false, aberto = false;
+
+const limpa = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, '_').replace(/[^\w.|()\[\]=+!-]/g, '').slice(0, 15);
+const guarda = n => { try { localStorage.setItem('ac-nome', n); } catch {} };
+try { $('nome').value = limpa(localStorage.getItem('ac-nome') || ''); } catch {}
+
+function mostraClique() {
+  $('clica').hidden = !(aberto && quer && document.pointerLockElement !== canvas);
+  $('ecra').hidden = !(aberto && !quer && !document.fullscreenElement);
+}
+function prende() {
+  const p = canvas.requestPointerLock({ unadjustedMovement: true });
+  if (p) p.catch(e => { if (e.name === 'NotSupportedError') canvas.requestPointerLock(); });
+}
+function erro(msg) {
+  aberto = false;
+  $('inicio').hidden = false;
+  $('barra').hidden = $('entrada').hidden = true;
+  $('estado').textContent = msg;
+  mostraClique();
+}
+
+let comeca;
+const espera = new Promise(r => comeca = r);
+
+const versao = '@VERSAO@', tamanho = Number('@TAMANHO@') || 0;
+if (location.hostname === 'localhost') $('casa').href = 'https://ddgl.pro/';
+
+var Module = {
+  canvas,
+  locateFile: f => f + '?v=' + versao,
+  arguments: ['--home=/profile', '--init', '-t0', '-w' + Math.max(innerWidth, 320), '-h' + Math.max(innerHeight, 240)],
+  print: t => console.log(t),
+  printErr: t => console.warn(t),
+  setStatus(t) {
+    const m = /\((\d+)\/(\d+)\)/.exec(t || '');
+    if (!m || !$('jogar').hidden) return;
+    const total = Math.max(tamanho, m[2]);
+    $('barra').firstElementChild.style.width = (100 * m[1] / total) + '%';
+    $('estado').textContent = `A carregar o jogo… ${(m[1] / 1048576).toFixed(0)} de ${(total / 1048576).toFixed(0)} MB`;
+  },
+  preRun: [() => {
+    FS.mkdir('/profile');
+    FS.mount(IDBFS, {}, '/profile');
+    addRunDependency('perfil');
+    FS.syncfs(true, e => { if (e) console.warn(e); removeRunDependency('perfil'); });
+    addRunDependency('jogar');
+    espera.then(() => removeRunDependency('jogar'));
+  }],
+  onAbort: () => erro('O jogo parou por causa de um erro. Recarrega a página para voltar a tentar.'),
+  wantLock(v) {
+    quer = !!v;
+    if (quer) { canvas.focus(); if (navigator.userActivation?.isActive) prende(); }
+    else if (document.pointerLockElement) document.exitPointerLock();
+    mostraClique();
+  },
+  nomeMudou(n) { if (n && n !== 'unarmed') guarda(n); },
+  syncProfile() { FS.syncfs(false, e => { if (e) console.warn(e); }); },
+  gameOver(msg, fatal) { erro(fatal ? 'Erro: ' + msg : 'Jogo fechado. Recarrega a página para voltar a jogar.'); },
+};
+
+if (location.hostname === 'localhost') {
+  const guiao = new URLSearchParams(location.search).get('e');
+  if (guiao) { Module.arguments.push('-e' + guiao); comeca(); aberto = true; $('inicio').hidden = true; }
+}
+canvas.addEventListener('mousedown', () => { canvas.focus(); if (quer && document.pointerLockElement !== canvas) prende(); });
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('pagehide', () => { if (aberto) Module._web_bye?.(); });
+let escondida;
+document.addEventListener('visibilitychange', () => {
+  clearInterval(escondida);
+  if (document.hidden && aberto) escondida = setInterval(() => Module._web_tick(), 200);
+});
+document.addEventListener('pointerlockchange', mostraClique);
+document.addEventListener('fullscreenchange', mostraClique);
+addEventListener('beforeunload', e => { if (aberto && quer) e.preventDefault(); });
+$('ecra').onclick = async () => {
+  await document.documentElement.requestFullscreen();
+  navigator.keyboard?.lock?.(['Escape', 'KeyW', 'Tab']).catch(() => {});
+  canvas.focus();
+};
+$('nome').oninput = () => { $('aviso').hidden = true; };
+$('entrada').onsubmit = e => {
+  e.preventDefault();
+  if ($('jogar').hidden) return;
+  Module.nome = $('nome').value = limpa($('nome').value);
+  if (!Module.nome || Module.nome === 'unarmed') { $('aviso').hidden = false; $('nome').focus(); return; }
+  guarda(Module.nome);
+  $('inicio').hidden = true;
+  aberto = true;
+  canvas.focus();
+  setTimeout(comeca, 30);
+};
+
+function carrega(src) {
+  return new Promise((ok, falha) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = ok; s.onerror = () => falha(new Error(src));
+    document.body.append(s);
+  });
+}
+const gl = document.createElement('canvas').getContext('webgl');
+if (!gl) erro('Este navegador não consegue mostrar gráficos 3D (WebGL). Experimenta o Chrome, o Edge ou o Firefox atualizados.');
+else if (matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches) erro('Precisas de teclado e rato para jogar. Abre esta página num computador.');
+else carrega('dados.js?v=' + versao).then(() => carrega('ac.js?v=' + versao)).catch(() => erro('Não consegui carregar o jogo. Verifica a ligação e recarrega a página.'));
+
+const vigia = setInterval(() => {
+  if (!Module.calledRun && Module.dadosProntos) { clearInterval(vigia); $('barra').hidden = true; $('estado').textContent = 'Pronto. O rato fica preso ao jogo; Esc solta-o.'; $('jogar').hidden = false; if (document.activeElement !== $('nome')) $($('nome').value ? 'jogar' : 'nome').focus(); }
+}, 100);
+let pendentes = 0;
+Module.monitorRunDependencies = n => { pendentes = Math.max(pendentes, n); if (n === 1 && pendentes > 2) Module.dadosProntos = true; };
+</script>
+</body>
+</html>

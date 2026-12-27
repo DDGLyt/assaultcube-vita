@@ -1,0 +1,33 @@
+ASSAULTCUBE PARA PC - CREDITOS E LICENCAS
+AssaultCube for PC - credits and licenses
+
+This is an unofficial, free and non-commercial edition for Windows, made by DDGL.
+It is not supported by, or connected to, the AssaultCube team.
+
+AssaultCube is by Rabid Viper Productions and contributors:
+    https://assault.cubers.net/     https://github.com/assaultcube/AC
+It is based on the Cube engine by Wouter van Oortmerssen and others.
+
+Changes made for this edition: new menus, team outline and start screen; its own
+network protocol number and server; only eight maps are included, unmodified; and
+the files listed as "made from scratch" below replace the originals.
+
+The maps are by their authors and are used unmodified: ac_arabian by jiba;
+ac_gothic by R4zor; ac_industrial by jiba, Sanzo and Brett; ac_kazemat by
+YesWeCamp; ac_outpost by Halo, jiba, sunnyd, R4zor, Ruthless and Mr.Floppy;
+ac_rattrap by RatBoy; ac_snow by daMfr0; ac_terros by DaylixX and Sanzo.
+
+The skybox "kothic/atsea" is by Kell (monster_kell@hotmail.com).
+The optional player skins in mods/protox_hq_reskin.zip are by Protox (public domain).
+
+The program contains SDL (Sam Lantinga, zlib license), libogg and libvorbis
+(Xiph.Org Foundation, BSD license), zlib (Jean-loup Gailly and Mark Adler) and ENet
+(Lee Salzman, MIT license).
+
+OpenAL32.dll is OpenAL Soft 1.23.1, by Chris Robinson and others, under the GNU
+Library General Public License, version 2 or later. It is a separate, unmodified
+file, built by the LWJGL project from commit
+d9fed51aa6391debc31dbbca550f055c980afe70, and you may replace it with another
+version. Its source code is at https://github.com/kcat/openal-soft
+
+The license texts follow.

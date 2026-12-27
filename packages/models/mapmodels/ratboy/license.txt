@@ -1,0 +1,30 @@
+PS VITA AND BROWSER PORT
+========================
+The files listed here are NOT the original AssaultCube files. They were made
+from scratch by the program source/vita/texturas.py for the PS Vita and browser
+ports and contain no third party material. They are free to use, change and
+redistribute for any purpose.
+
+ * toca_cardboardbox_reskin/skin.jpg
+
+The text below applies to the other files of this folder.
+------------------------------------------------------------------------
+
+================================================================================
+ * ./toca_cardboardbox_reskin/skin.jpg
+
+...is a modification of:
+	../../../textures/zastrow/wood_crate_10.jpg
+
+As such, it is licensed the same. Please read this file for its license:
+	../../../textures/zastrow/license.txt
+================================================================================
+ * ./toca_milkcrate_blue/skin.jpg
+ * ./toca_milkcrate_blue/skin.jpg
+
+... are modifications of:
+	../toca/milkcrate/skin.png
+
+As such, it is licensed the same. Please read this file for its license:
+	../toca/license.txt
+================================================================================

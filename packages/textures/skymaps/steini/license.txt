@@ -1,0 +1,25 @@
+PS VITA AND BROWSER PORT
+========================
+The files listed here are NOT the original AssaultCube files. They were made
+from scratch by the program source/vita/ceus.py for the PS Vita and browser
+ports and contain no third party material. They are free to use, change and
+redistribute for any purpose.
+
+ * steini2_bk.jpg
+ * steini2_dn.jpg
+ * steini2_ft.jpg
+ * steini2_lf.jpg
+ * steini2_rt.jpg
+ * steini2_up.jpg
+ * steini4_bk.jpg
+ * steini4_dn.jpg
+ * steini4_ft.jpg
+ * steini4_lf.jpg
+ * steini4_rt.jpg
+ * steini4_up.jpg
+
+The text below applies only to the other files of this folder, which are
+not part of the PS Vita and browser packages.
+------------------------------------------------------------------------
+
+Copyright (all rights reserved) by: steini

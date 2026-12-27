@@ -1,0 +1,13 @@
+// Servidor AssaultCube PS Vita: uma opcao por linha
+-Cconfig/chave.txt
+-n AssaultCube PS Vita
+-o \f0AssaultCube PS Vita
+-f 28763
+-c 8
+-P fkbpMASRCDEPtwX
+-M CRU
+-rconfig/maprot_vita.cfg
+-Aconfig/parametros.cfg
+-Xconfig/senhas.cfg
+-Uvitas/servervita
+-LF5
