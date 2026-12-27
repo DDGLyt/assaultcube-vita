@@ -18,6 +18,7 @@ extern void vita_releaseinput();
 extern void vita_keepawake();
 extern void vita_beginframe();
 extern void vita_mark(int section);
+extern bool vita_drawlistfull();
 extern void vita_endframe(float fps);
 
 extern bool vita_benchactive();

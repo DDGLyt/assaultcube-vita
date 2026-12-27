@@ -170,6 +170,26 @@ struct vertmodel : model
 
         void genstrips()
         {
+#if defined(__vita__) || defined(__EMSCRIPTEN__)
+            // vitaGL stores up to 4 pointers per draw call in a list of 16384 per frame and writes past its end, so no strips
+            dynlen = numtris*3;
+            dynidx = new ushort[dynlen];
+            dyndraws = new drawcall[1];
+            numdyndraws = numtris ? 1 : 0;
+            drawcall &all = dyndraws[0];
+            all.type = GL_TRIANGLES;
+            all.start = 0;
+            all.count = dynlen;
+            all.minvert = 0xFFFF;
+            all.maxvert = 0;
+            loopi(numtris) loopj(3)
+            {
+                GLuint v = tris[i].vert[j];
+                dynidx[i*3+j] = (ushort)v;
+                all.minvert = min(all.minvert, v);
+                all.maxvert = max(all.maxvert, v);
+            }
+#else
             tristrip ts;
             ts.addtriangles(tris, numtris);
             vector<ushort> idxs;
@@ -181,6 +201,7 @@ struct vertmodel : model
             dyndraws = new drawcall[draws.length()];
             memcpy(dyndraws, draws.getbuf(), draws.length()*sizeof(drawcall));
             numdyndraws = draws.length();
+#endif
         }
 
 #ifdef LINUXBUGISBACK
@@ -442,6 +463,9 @@ struct vertmodel : model
 
         void render(animstate &as, anpos &cur, anpos *prev, float ai_t)
         {
+#ifdef __vita__
+            if(vita_drawlistfull()) return;
+#endif
             if(!(as.anim&ANIM_NOSKIN))
             {
                 GLuint id = tex < 0 ? -tex : skin->id;

@@ -69,11 +69,29 @@ void vita_beginframe()
     marktime = sceKernelGetProcessTimeWide();
 }
 
+static void checkdrawlist();
+
 void vita_mark(int section)
 {
+    if(section == VT_HUD) checkdrawlist();
     uint64_t now = sceKernelGetProcessTimeWide();
     marks[section] += now - marktime;
     marktime = now;
+}
+
+extern "C" int frame_elem_purge_idx;
+enum { DRAWLISTMAX = 14000 };
+
+bool vita_drawlistfull() { return frame_elem_purge_idx >= DRAWLISTMAX; }
+
+static void checkdrawlist()
+{
+    static int logged = 0;
+    if(frame_elem_purge_idx <= logged + 500) return;
+    logged = frame_elem_purge_idx;
+    char buf[80];
+    snprintf(buf, sizeof buf, "lista da vitaGL: maximo %d de 16384%s", logged, vita_drawlistfull() ? ", modelos cortados" : "");
+    vita_log(buf);
 }
 
 void vita_endframe(float fps)
