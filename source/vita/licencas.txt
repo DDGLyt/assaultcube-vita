@@ -34,7 +34,7 @@ The program contains:
 
 The LGPL libraries are used unmodified. The complete source code of this port and
 its build files are published with it, so that the program can be built again with
-other versions of those libraries. The text of the GNU LGPL 3 is at
-https://www.gnu.org/licenses/lgpl-3.0.txt and it adds to the GNU GPL 3 below.
+other versions of those libraries. The GNU LGPL 3 adds to the GNU GPL 3; both
+texts are below.
 
 The license texts follow.
