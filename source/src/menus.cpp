@@ -1494,14 +1494,8 @@ void rendermenutexturepreview(char *previewtexture, int w, const char *title)
 #endif
 COMMANDF(buildversion, "", () { result("v" VITA_VERSION); });
 
-void gmenu::rendermain()
+static void mainpanel(int x, int w, int fullh)
 {
-    const float zoom = 2*VIRTH / (18.0f*FONTH);
-    const int fullw = int(2*VIRTW / zoom), fullh = 18*FONTH, x = 2*FONTH, w = 11*FONTH, step = FONTH*17/10;
-    int y = 7*FONTH;
-    glLoadIdentity();
-    glOrtho(0, fullw, fullh, 0, -1, 1);
-
     glDisable(GL_TEXTURE_2D);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glBegin(GL_QUADS);
@@ -1510,6 +1504,17 @@ void gmenu::rendermain()
     glColor4f(0.17f, 0.39f, 1, 1); glVertex2f(x, 5.9f*FONTH); glVertex2f(x, 6.02f*FONTH); glVertex2f(x + w, 6.02f*FONTH); glVertex2f(x + w, 5.9f*FONTH);
     glEnd();
     glEnable(GL_TEXTURE_2D);
+}
+
+void gmenu::rendermain()
+{
+    const float zoom = 2*VIRTH / (18.0f*FONTH);
+    const int fullw = int(2*VIRTW / zoom), fullh = 18*FONTH, x = 2*FONTH, w = 11*FONTH, step = FONTH*17/10;
+    int y = 7*FONTH;
+    glLoadIdentity();
+    glOrtho(0, fullw, fullh, 0, -1, 1);
+
+    mainpanel(x, w, fullh);
 
     glLoadIdentity();
     glOrtho(0, fullw / 2.0f, fullh / 2.0f, 0, -1, 1);
@@ -1539,9 +1544,58 @@ void gmenu::rendermain()
     glOrtho(0, 2*VIRTW, 2*VIRTH, 0, -1, 1);
 }
 
+void gmenu::rendercommunity()
+{
+    const float zoom = 2*VIRTH / (18.0f*FONTH);
+    const int fullw = int(2*VIRTW / zoom), fullh = 18*FONTH, x = 2*FONTH, w = 13*FONTH, step = FONTH*17/10, qr = 21*FONTH/2;
+    const int qx = x + w + (fullw - x - w - qr)/2, qy = 5*FONTH/2;
+    const bool site = menusel == 1;
+    const char *link = site ? "ddgl.pro" : "discord.gg/wHPg65RsWU";
+    int y = 7*FONTH;
+    glLoadIdentity();
+    glOrtho(0, fullw, fullh, 0, -1, 1);
+    mainpanel(x, w, fullh);
+
+    glLoadIdentity();
+    glOrtho(0, fullw / 2.0f, fullh / 2.0f, 0, -1, 1);
+    draw_text("Community", x / 2, FONTH);
+    glLoadIdentity();
+    glOrtho(0, fullw, fullh, 0, -1, 1);
+    draw_text("Talk to DDGL", x, 9*FONTH/2, 90, 145, 255);
+
+#ifdef PORTUI
+    menulayout.menu = this;
+    menulayout.x = x;
+    menulayout.y = y;
+    menulayout.w = w;
+    menulayout.step = step;
+    menulayout.zoom = zoom;
+    menulayout.offset = 0;
+    menulayout.count = items.length();
+#endif
+    mitem::whitepulse.alpha = (sinf(lastmillis/200.0f)+1.0f)/2.0f;
+    loopv(items)
+    {
+        items[i]->render(x, y, w);
+        y += step;
+    }
+    draw_text("Found a bug or have an idea? Contact me here, it is the easiest way to reach me.", x, y + FONTH/2, 200, 205, 215, 255, -1, w);
+
+    blendbox(qx - 2*FONTH, qy - FONTH/2, qx + qr + 2*FONTH, qy + qr + 7*FONTH/2, false);
+    Texture *t = textureload(site ? "packages/misc/qr_site.png" : "packages/misc/qr_discord.png", 3, false);
+    framedquadtexture(t->id, qx, qy, qr, qr, 0, 255);
+    draw_text(link, qx + (qr - text_width(link))/2, qy + qr + FONTH/2);
+    const char *hint = "Scan with your phone";
+    draw_text(hint, qx + (qr - text_width(hint))/2, qy + qr + 2*FONTH, 90, 145, 255);
+
+    glLoadIdentity();
+    glOrtho(0, 2*VIRTW, 2*VIRTH, 0, -1, 1);
+}
+
 void gmenu::render()
 {
     if(isvita && !strcmp(name, "main")) { rendermain(); return; }
+    if(isvita && !strcmp(name, "Community")) { rendercommunity(); return; }
     if(usefont) pushfont(usefont);
     if(!allowblink) ignoreblinkingbit = true;
     bool synctabs = title != NULL || synctabstops;

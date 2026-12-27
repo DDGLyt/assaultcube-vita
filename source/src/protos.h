@@ -265,6 +265,7 @@ struct gmenu
 
     void render();
     void rendermain();
+    void rendercommunity();
     void renderbg(int x1, int y1, int x2, int y2, bool border);
     void conprintmenu();
     void refresh();
