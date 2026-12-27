@@ -14,7 +14,7 @@ AssaultCube team. The original game is at <https://github.com/assaultcube/AC>.
 - Offline practice against bots, with four difficulty levels.
 - Five modes: Deathmatch, Team Deathmatch, One Shot One Kill, Capture the Flag and Hunt the Flag.
 - Eight maps: Arabian, Gothic, Industrial, Kazemat, Outpost, Rattrap, Snow and Terros.
-- Aiming with the touch screen, optional aim assist, and remappable buttons.
+- Aiming with the right stick or the touch screen, optional aim assist, and remappable buttons.
 
 ## Install
 
@@ -28,7 +28,7 @@ AssaultCube team. The original game is at <https://github.com/assaultcube/AC>.
 | Button | Action |
 |---|---|
 | Drag on the screen | Aim |
-| Right stick | Aim (off by default, turn it on in Settings) |
+| Right stick | Aim |
 | Left stick | Move |
 | R / L | Shoot / scope or secondary action |
 | Cross / Circle | Jump / crouch |

@@ -5,7 +5,7 @@
 VARP(stickdeadzone, 0, 30, 120);
 VARP(sticksensitivity, 10, 100, 1000);
 VARP(leftstick, 0, 1, 1);
-VARP(rightstick, 0, 0, 1);
+VARP(rightstick, 0, 1, 1);
 VARP(dpadmove, 0, 1, 1);
 VARP(touchmenus, 0, 1, 1);
 
