@@ -18,7 +18,8 @@ AssaultCube team. The original game is at <https://github.com/assaultcube/AC>.
 
 ## Install
 
-1. You need a PS Vita that can run homebrew, with `ur0:data/libshacccg.suprx` installed.
+1. You need a PS Vita that can run homebrew, with `ur0:data/libshacccg.suprx` installed
+   and unsafe homebrew enabled in the HENkaku settings.
 2. Download the `.vpk` from the Releases page and install it with VitaShell.
 3. Open AssaultCube. In **Settings** you can choose your name, weapon and skins.
 
