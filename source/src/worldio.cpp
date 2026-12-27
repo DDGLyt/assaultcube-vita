@@ -1055,9 +1055,6 @@ int load_world(char *mname)        // still supports all map formats that have e
     // read world geometry
     delete[] world;
     setupworld(hdr.sfactor);
-#ifndef BOTCLIENT
-    if(!mapinfo.numelems || (mapinfo.access(mname) && !cmpf(cgzname, mapinfo[mname]))) world = (sqr *)ents.getbuf();
-#endif
     c2skeepalive();
 
     vector<uchar> rawcubes; // fetch whole file into buffer

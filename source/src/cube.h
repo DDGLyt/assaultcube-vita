@@ -57,7 +57,6 @@ extern int stenciling, stencilshadow, effective_stencilshadow;
 extern bool intermission;
 extern int ispaused;
 extern int arenaintermission;
-extern hashtable<char *, enet_uint32> mapinfo;
 extern int hwtexsize, hwmaxaniso;
 extern int maploaded, msctrl;
 extern float waterlevel;

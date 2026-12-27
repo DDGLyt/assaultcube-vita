@@ -557,13 +557,6 @@ void screenres(int w, int h)
     if(!(SDL_GetWindowFlags(screen) & SDL_WINDOW_FULLSCREEN)) SDL_SetWindowSize(screen, scr_w, scr_h);
     else if(!fullscreendesktop) initwarning("screen resolution");
 }
-#if defined(WIN32) || defined(__APPLE__) || !defined(WIN32)
-void setresdata(char *s, enet_uint32 c)
-{
-    extern hashtable<char *, enet_uint32> &resdata;
-    resdata[newstring(s)] = c;
-}
-#endif
 
 COMMANDF(screenres, "ii", (int *w, int *h) { screenres(*w, *h); });
 
@@ -1712,21 +1705,6 @@ int main(int argc, char **argv)
     int xmn = loadallxmaps();
     if(xmn) conoutf("loaded %d xmaps", xmn);
     persistidents = true;
-
-    static char resdata[] = { 112, 97, 99, 107, 97, 103, 101, 115, 47, 116, 101, 120, 116, 117, 114, 101, 115, 47, 107, 117, 114, 116, 47, 107, 108, 105, 116, 101, 50, 46, 106, 112, 103, 0 };
-    stream *f = opengzfile(resdata, "rb");
-    if(f)
-    {
-        int n = f->getlil<int>();
-        loopi(n)
-        {
-            string s;
-            f->read(s, sizeof(string));
-            enet_uint32 c = f->getlil<enet_uint32>();
-            setresdata(s, c);
-        }
-        delete f;
-    }
 
     autostartscripts("_beforesaved_");
     initing = INIT_LOAD;

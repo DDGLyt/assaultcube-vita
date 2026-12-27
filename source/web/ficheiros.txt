@@ -453,7 +453,6 @@ packages/textures/grsites/wood060.jpg
 packages/textures/jamz/double_door_r.jpg
 packages/textures/jamz/old_door3.jpg
 packages/textures/kurt/klite1.jpg
-packages/textures/kurt/klite2.jpg
 packages/textures/lemog/027metal.jpg
 packages/textures/lemog/036metal.jpg
 packages/textures/lemog/063bois.jpg

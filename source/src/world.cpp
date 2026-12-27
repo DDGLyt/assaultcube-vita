@@ -244,8 +244,6 @@ void entproperty(int *prop, float *famount, int *unscaled)
 }
 COMMAND(entproperty, "ifi");
 
-hashtable<char *, enet_uint32> mapinfo, &resdata = mapinfo;
-
 void getenttype()
 {
     int e = closestent();
